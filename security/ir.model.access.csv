@@ -1,0 +1,4 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_mailing_mailing_user,mailing.mailing.user,mass_mailing.model_mailing_mailing,mass_mailing.group_mass_mailing_user,1,1,1,1
+access_mailing_scheduler_user,mailing.scheduler.user,model_mailing_scheduler,mass_mailing.group_mass_mailing_user,1,1,1,1
+access_mailing_batch_wizard_system,mailing.batch.wizard system,model_mailing_batch_wizard,base.group_system,1,1,1,1

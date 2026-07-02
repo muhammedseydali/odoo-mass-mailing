@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Override default action to hide batch mailings from the main list -->
+    <record id="mass_mailing.mailing_mailing_action_mail" model="ir.actions.act_window">
+        <field name="domain">[('scheduler_id', '=', False)]</field>
+    </record>
+
+    <record id="mailing_mailing_view_form_inherit_advanced" model="ir.ui.view">
+        <field name="name">mailing.mailing.view.form.inherit.advanced</field>
+        <field name="model">mailing.mailing</field>
+        <field name="inherit_id" ref="mass_mailing.view_mail_mass_mailing_form"/>
+        <field name="arch" type="xml">
+            
+
+
+
+            <xpath expr="//field[@name='subject']" position="after">
+                <field name="scheduler_id" readonly="1" invisible="not scheduler_id"/>
+            </xpath>
+
+        </field>
+    </record>
+</odoo>

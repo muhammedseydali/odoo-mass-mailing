@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_mailing_batch_wizard_form" model="ir.ui.view">
+        <field name="name">mailing.batch.wizard.form</field>
+        <field name="model">mailing.batch.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Send Batch Options">
+                <sheet>
+                    <div class="oe_title">
+                        <h1>Configure Batch Sending</h1>
+                    </div>
+                    <group>
+                        <group string="Batch Settings">
+                            <field name="batch_size"/>
+                            <label for="batch_interval" string="Batch Interval"/>
+                            <div class="o_row">
+                                <field name="batch_interval" class="oe_inline"/>
+                                <field name="batch_interval_type" class="oe_inline"/>
+                            </div>
+                        </group>
+                        <group string="Timing">
+                            <field name="schedule_date" placeholder="Leave empty to start NOW"/>
+                            <field name="mailing_id" invisible="1"/>
+                        </group>
+                    </group>
+                </sheet>
+                <footer>
+                    <button name="action_apply_batch" string="Send / Schedule" type="object" class="btn-primary" data-hotkey="q"/>
+                    <button string="Cancel" class="btn-secondary" special="cancel" data-hotkey="z"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+</odoo>
